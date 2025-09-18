@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Purifier Control</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000000; /* AMOLED black */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #fff;
+    }
+
+    .container {
+      background: #111; 
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #00ffc3; /* cyan heading */
+    }
+
+    .aqi {
+      font-size: 20px;
+      margin: 15px 0;
+      padding: 10px;
+      border-radius: 6px;
+      background: #000;
+      border: 1px solid #333;
+      color: #ccc;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .on {
+      background: #2e7d32; /* simple green */
+      color: white;
+    }
+
+    .off {
+      background: #c62828; /* simple red */
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Air Purifier</h1>
+    <div class="aqi">AQI: <span id="aqiValue">45</span></div>
+    <button class="on" onclick="turnOn()">Turn ON</button>
+    <button class="off" onclick="turnOff()">Turn OFF</button>
+  </div>
+
+  <script>
+    function turnOn() {
+      alert("Motor ON ✅");
+    }
+
+    function turnOff() {
+      alert("Motor OFF ❌");
+    }
+
+    // Fake AQI update
+    setInterval(() => {
+      let randomAQI = Math.floor(Math.random() * 200);
+      document.getElementById("aqiValue").innerText = randomAQI;
+    }, 2000);
+  </script>
+</body>
+</html>
